@@ -2,7 +2,7 @@
 
 import React, { Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { getContrastInk, isDarkHex } from '@/lib/articleMeta';
@@ -27,7 +27,7 @@ function DesktopSearchForm({
       method="get"
       role="search"
       aria-label={`Søk i ${SITE_CONFIG.siteName}`}
-      className="relative flex items-center w-56 xl:w-64 shrink-0"
+      className="relative flex items-center w-44 xl:w-52 shrink-0"
     >
       <label htmlFor="desktop-site-search" className="sr-only">
         Søk i artikler
@@ -60,9 +60,11 @@ function DesktopSearchForm({
 function MobileAppHeader({
   currentCategory,
   accentInk,
+  isRegnskap,
 }: {
   currentCategory: string;
   accentInk: string;
+  isRegnskap: boolean;
 }) {
   const { siteName, shortMark, displayDomain, categories, layoutVariant, theme } = SITE_CONFIG;
   const useHeaderPalette =
@@ -166,24 +168,27 @@ function MobileAppHeader({
         <div className="flex items-center gap-2 px-4 py-1.5 w-max">
           <Link
             href="/"
-            aria-current={!currentCategory ? 'page' : undefined}
+            aria-current={!currentCategory && !isRegnskap ? 'page' : undefined}
             className="snap-start inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-xs font-bold whitespace-nowrap border transition-colors"
             style={{
-              backgroundColor: !currentCategory
-                ? 'var(--accent)'
-                : isDarkMobile
-                ? 'rgba(255,255,255,0.08)'
-                : 'var(--surface)',
-              borderColor: !currentCategory
-                ? 'var(--accent)'
-                : isDarkMobile
-                ? 'rgba(255,255,255,0.2)'
-                : 'var(--border)',
-              color: !currentCategory
-                ? accentInk
-                : useHeaderPalette
-                ? 'var(--header-ink)'
-                : 'var(--ink)',
+              backgroundColor:
+                !currentCategory && !isRegnskap
+                  ? 'var(--accent)'
+                  : isDarkMobile
+                  ? 'rgba(255,255,255,0.08)'
+                  : 'var(--surface)',
+              borderColor:
+                !currentCategory && !isRegnskap
+                  ? 'var(--accent)'
+                  : isDarkMobile
+                  ? 'rgba(255,255,255,0.2)'
+                  : 'var(--border)',
+              color:
+                !currentCategory && !isRegnskap
+                  ? accentInk
+                  : useHeaderPalette
+                  ? 'var(--header-ink)'
+                  : 'var(--ink)',
             }}
           >
             Alle
@@ -218,6 +223,18 @@ function MobileAppHeader({
               </Link>
             );
           })}
+          <Link
+            href="/regnskap"
+            aria-current={isRegnskap ? 'page' : undefined}
+            className="snap-start inline-flex items-center justify-center min-h-[44px] px-4 rounded-full text-xs font-bold whitespace-nowrap border transition-colors"
+            style={{
+              backgroundColor: isRegnskap ? 'var(--accent)' : 'rgba(4, 120, 87, 0.28)',
+              borderColor: 'var(--accent)',
+              color: '#ffffff',
+            }}
+          >
+            Nettside for regnskap
+          </Link>
         </div>
       </nav>
     </header>
@@ -228,10 +245,12 @@ function DesktopHeader({
   currentCategory,
   currentSearch,
   accentInk,
+  isRegnskap,
 }: {
   currentCategory: string;
   currentSearch: string;
   accentInk: string;
+  isRegnskap: boolean;
 }) {
   const today = new Date().toLocaleDateString('nb-NO', {
     weekday: 'long',
@@ -278,11 +297,11 @@ function DesktopHeader({
             <nav aria-label="Hovedkategorier" className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
               <Link
                 href="/"
-                aria-current={!currentCategory ? 'page' : undefined}
-                className="min-h-[44px] px-3.5 flex items-center text-xs font-semibold rounded-lg transition-opacity hover:opacity-85 whitespace-nowrap"
+                aria-current={!currentCategory && !isRegnskap ? 'page' : undefined}
+                className="min-h-[44px] px-2.5 flex items-center text-xs font-semibold rounded-lg transition-opacity hover:opacity-85 whitespace-nowrap"
                 style={{
-                  backgroundColor: !currentCategory ? 'var(--accent)' : 'transparent',
-                  color: !currentCategory ? accentInk : 'var(--header-ink)',
+                  backgroundColor: !currentCategory && !isRegnskap ? 'var(--accent)' : 'transparent',
+                  color: !currentCategory && !isRegnskap ? accentInk : 'var(--header-ink)',
                 }}
               >
                 Forside
@@ -294,7 +313,7 @@ function DesktopHeader({
                     key={category}
                     href={`/?kategori=${encodeURIComponent(category)}`}
                     aria-current={isActive ? 'page' : undefined}
-                    className="min-h-[44px] px-3.5 flex items-center text-xs font-medium rounded-lg transition-opacity hover:opacity-85 whitespace-nowrap"
+                    className="min-h-[44px] px-2.5 flex items-center text-xs font-medium rounded-lg transition-opacity hover:opacity-85 whitespace-nowrap"
                     style={{
                       backgroundColor: isActive ? 'var(--accent)' : 'transparent',
                       color: isActive ? accentInk : 'var(--header-ink)',
@@ -304,6 +323,18 @@ function DesktopHeader({
                   </Link>
                 );
               })}
+              <Link
+                href="/regnskap"
+                aria-current={isRegnskap ? 'page' : undefined}
+                className="min-h-[44px] px-3 flex items-center text-xs font-bold rounded-lg border transition-opacity hover:opacity-90 whitespace-nowrap ml-1"
+                style={{
+                  backgroundColor: isRegnskap ? 'var(--accent)' : 'rgba(255, 255, 255, 0.1)',
+                  borderColor: isRegnskap ? 'var(--accent)' : 'rgba(255, 255, 255, 0.25)',
+                  color: '#ffffff',
+                }}
+              >
+                Nettside for regnskap
+              </Link>
             </nav>
 
             <DesktopSearchForm
@@ -594,18 +625,25 @@ function DesktopHeader({
 }
 
 function HeaderInner({ activeCategory }: HeaderProps) {
+  const pathname = usePathname();
   const searchParams = useSearchParams();
+  const isRegnskap = pathname?.startsWith('/regnskap') ?? false;
   const currentCategory = activeCategory ?? searchParams?.get('kategori') ?? '';
   const currentSearch = searchParams?.get('sok') ?? '';
   const accentInk = getContrastInk(SITE_CONFIG.theme.accent);
 
   return (
     <>
-      <MobileAppHeader currentCategory={currentCategory} accentInk={accentInk} />
+      <MobileAppHeader
+        currentCategory={currentCategory}
+        accentInk={accentInk}
+        isRegnskap={isRegnskap}
+      />
       <DesktopHeader
         currentCategory={currentCategory}
         currentSearch={currentSearch}
         accentInk={accentInk}
+        isRegnskap={isRegnskap}
       />
     </>
   );
@@ -616,11 +654,16 @@ function HeaderFallback({ activeCategory }: HeaderProps) {
   const currentCategory = activeCategory ?? '';
   return (
     <>
-      <MobileAppHeader currentCategory={currentCategory} accentInk={accentInk} />
+      <MobileAppHeader
+        currentCategory={currentCategory}
+        accentInk={accentInk}
+        isRegnskap={false}
+      />
       <DesktopHeader
         currentCategory={currentCategory}
         currentSearch=""
         accentInk={accentInk}
+        isRegnskap={false}
       />
     </>
   );

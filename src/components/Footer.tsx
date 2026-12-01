@@ -138,6 +138,13 @@ export default function Footer() {
               </p>
               <div className="pt-1 flex flex-col items-start">
                 <Link
+                  href="/regnskap"
+                  className="inline-flex items-center min-h-[44px] underline hover:opacity-80 font-semibold"
+                  style={{ color: primaryText }}
+                >
+                  Nettside for regnskap
+                </Link>
+                <Link
                   href="/annonsering"
                   className="inline-flex items-center min-h-[44px] underline hover:opacity-80 font-medium"
                   style={{ color: primaryText }}
@@ -174,6 +181,13 @@ export default function Footer() {
             </a>
           </p>
           <div className="flex items-center gap-6">
+            <Link
+              href="/regnskap"
+              className="hover:underline min-h-[44px] inline-flex items-center font-semibold"
+              style={{ color: primaryText }}
+            >
+              Nettside for regnskap
+            </Link>
             <Link
               href="/annonsering"
               className="hover:underline min-h-[44px] inline-flex items-center"
