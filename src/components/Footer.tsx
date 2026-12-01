@@ -117,7 +117,9 @@ export default function Footer() {
                 Utgitt av AIChat Norge AS · Org.nr 933 851 222
               </p>
               <p>
-                Redaksjonen:{' '}
+                {tipsEmail && tipsEmail !== editorialEmail
+                  ? 'Redaksjonen: '
+                  : 'Redaksjonen og tips: '}
                 <a
                   href={`mailto:${editorialEmail}`}
                   className="underline hover:opacity-80 font-medium"
@@ -126,16 +128,18 @@ export default function Footer() {
                   {editorialEmail}
                 </a>
               </p>
-              <p>
-                Tips og innspill:{' '}
-                <a
-                  href={`mailto:${tipsEmail}`}
-                  className="underline hover:opacity-80 font-medium"
-                  style={{ color: darkSurface ? 'var(--header-ink)' : 'var(--accent)' }}
-                >
-                  {tipsEmail}
-                </a>
-              </p>
+              {tipsEmail && tipsEmail !== editorialEmail && (
+                <p>
+                  Tips og innspill:{' '}
+                  <a
+                    href={`mailto:${tipsEmail}`}
+                    className="underline hover:opacity-80 font-medium"
+                    style={{ color: darkSurface ? 'var(--header-ink)' : 'var(--accent)' }}
+                  >
+                    {tipsEmail}
+                  </a>
+                </p>
+              )}
               <div className="pt-1 flex flex-col items-start">
                 <Link
                   href="/regnskap"

@@ -64,7 +64,7 @@ export const SITE_CONFIG: SiteConfig = {
   description: "RegnskapsAktuelt gir norske bedrifter, regnskapsførere og økonomiansvarlige oppdaterte fagartikler om regnskap, skatt, merverdiavgift, lønn og årsoppgjør.",
   categories: ["Regnskap", "Skatt & MVA", "Lønn & HR", "Årsoppgjør", "Økonomisystemer"],
   editorialEmail: "redaksjonen@regnskapsaktuelt.no",
-  tipsEmail: "tips@regnskapsaktuelt.no",
+  tipsEmail: "redaksjonen@regnskapsaktuelt.no",
   publisherLegalName: "RegnskapsAktuelt Redaksjon",
   heroImage: '/images/hero.webp',
   heroAlt: "Skandinavisk regnskaps- og rådgivningskontor med utsikt mot fjorden i dagslys",
