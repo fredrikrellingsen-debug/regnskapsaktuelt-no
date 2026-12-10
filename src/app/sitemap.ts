@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { SITE_CONFIG } from '@/config/site';
 import { getDomainCandidates } from '@/lib/domain';
 import { ACCOUNTING_TEMPLATES } from '@/data/regnskapMaler';
+import { hentSlugKart, slugFor } from '@/lib/artikkelSlug';
 
 /**
  * Sitemap-en genereres ved forespørsel, ikke ved bygg.
@@ -60,6 +61,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const slugKart = await hentSlugKart(domainCandidates);
+
   const articles = await prisma.article
     .findMany({
       where: {
@@ -68,6 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
       select: {
         id: true,
+        title: true,
         publishedAt: true,
       },
       orderBy: { publishedAt: 'desc' },
@@ -80,8 +84,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return [];
     });
 
+  // Sitemap-en skal oppgi den kanoniske adressen, altså slug-en — ikke den
+  // gamle CUID-adressen som bare omdirigeres.
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/artikkel/${article.id}`,
+    url: `${baseUrl}/artikkel/${slugFor(slugKart, article.id)}`,
     lastModified: article.publishedAt || new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.8,

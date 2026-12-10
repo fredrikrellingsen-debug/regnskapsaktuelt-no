@@ -6,6 +6,7 @@ import { Space_Grotesk, Inter } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileAppShell from '@/components/MobileAppShell';
+import SamtykkeAnalyse from '@/components/SamtykkeAnalyse';
 import SiteChrome from '@/components/SiteChrome';
 import { SITE_CONFIG } from '@/config/site';
 import { getContrastInk } from '@/lib/articleMeta';
@@ -133,21 +134,15 @@ export default function RootLayout({
           {children}
         </SiteChrome>
 
-        {ga4Id ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
-              strategy="afterInteractive"
-            />
-            <Script
-              id="ga4-init"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(ga4Id)});`,
-              }}
-            />
-          </>
-        ) : null}
+        {/*
+          Samtykke først (ekomloven og Consent Mode v2): Google Analytics 4
+          lastes ikke i det hele tatt før leseren har trykket «Godta måling».
+          Standardverdiene under må kjøre før gtag konfigureres.
+        */}
+        <Script id="samtykke-standard" strategy="beforeInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});gtag('js',new Date());`}
+        </Script>
+        {ga4Id ? <SamtykkeAnalyse gaId={ga4Id} accent={theme.accent} /> : null}
         {/*
           Strukturdata: hvem som står bak magasinet, og at domenet er et nettsted.
           Samme opplysning som footeren. WebSite-noden er ikke pynt: uten en
