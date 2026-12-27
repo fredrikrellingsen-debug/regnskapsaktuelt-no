@@ -194,7 +194,7 @@ export default function Footer() {
               Vikingnet
             </a>
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link
               href="/regnskap"
               className="hover:underline min-h-[44px] inline-flex items-center font-semibold"
